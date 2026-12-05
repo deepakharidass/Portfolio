@@ -4,6 +4,7 @@ import profileData from "../../data/profile.json";
 import skillsData from "../../data/skills.json";
 import { SkillProgressBar } from "../ui/SkillProgressBar";
 import { CARD_ACTION_HOVER_CLASSES, CARD_HOVER_CLASSES } from "../ui/cardHover";
+import type { Internship } from "../../types";
 
 export const ResumeContent: React.FC = () => {
   const stackItems = [
@@ -17,6 +18,7 @@ export const ResumeContent: React.FC = () => {
     "Agile / Scrum",
     "Figma",
   ];
+  const internships: Internship[] = skillsData.internships;
 
   return (
     <section id="resume" className="w-full bg-background pt-12 pb-20 md:pt-20 md:pb-32">
@@ -125,6 +127,53 @@ export const ResumeContent: React.FC = () => {
                 ))}
               </div>
             </div>
+
+            {internships.length > 0 && (
+              <div className={`${CARD_HOVER_CLASSES} border-2 border-foreground bg-card p-6`}>
+                <span className="font-mono text-xs uppercase text-muted-foreground font-bold tracking-wider block mb-3">
+                  Internship:
+                </span>
+                <div className="font-mono text-xs text-foreground">
+                  {internships.map((internship, index) => (
+                    <div
+                      key={`${internship.role}-${internship.company}-${index}`}
+                      className={index > 0 ? "border-t border-border-light pt-3 mt-3" : ""}
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <div>
+                          <h4 className="font-mono text-xs text-foreground font-bold uppercase">
+                            {internship.role}
+                          </h4>
+                          <p className="text-muted-foreground">{internship.company}</p>
+                        </div>
+                        <span className="text-muted-foreground">{internship.duration}</span>
+                      </div>
+                      {(internship.team ||
+                        internship.businessUnit ||
+                        internship.location ||
+                        internship.status) && (
+                        <div className="mt-2 space-y-1 text-muted-foreground">
+                          {internship.team && <p>Team: {internship.team}</p>}
+                          {internship.businessUnit && <p>Business Unit: {internship.businessUnit}</p>}
+                          {internship.location && <p>Location: {internship.location}</p>}
+                          {internship.status && <p>Status: {internship.status}</p>}
+                        </div>
+                      )}
+                      {internship.points && internship.points.length > 0 && (
+                        <div className="mt-2 space-y-2">
+                          {internship.points.map((point) => (
+                            <div key={point} className="flex items-start gap-2 text-muted-foreground">
+                              <span className="w-1.5 h-1.5 bg-foreground mt-1.5 shrink-0" />
+                              <span>{point}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Document Verifications */}
             <div className={`${CARD_HOVER_CLASSES} border-2 border-foreground bg-card p-6`}>

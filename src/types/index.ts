@@ -36,3 +36,14 @@ export interface ContactFormData {
   message: string;
   honeypot?: string;
 }
+
+export interface Internship {
+  role: string;
+  company: string;
+  duration: string;
+  team?: string;
+  businessUnit?: string;
+  location?: string;
+  status?: string;
+  points?: string[];
+}
