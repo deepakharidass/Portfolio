@@ -58,41 +58,41 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSelectDomain }
             <div
               key={domain.id}
               onClick={() => onSelectDomain(domain.id)}
-              className={`${CARD_HOVER_CLASSES} group border-2 border-foreground bg-card hover:bg-foreground active:bg-foreground p-6 sm:p-8 flex flex-col justify-between cursor-pointer`}
+              className={`${CARD_HOVER_CLASSES} touch-invert group border-2 border-foreground bg-card hover:bg-foreground p-6 sm:p-8 flex flex-col justify-between cursor-pointer`}
             >
               <div>
-                <div className="flex items-center justify-between border-b-2 border-foreground group-hover:border-background group-active:border-background pb-3 mb-6">
-                  <span className="font-mono text-sm font-bold text-foreground group-hover:text-background group-active:text-background tracking-widest">
+                <div className="flex items-center justify-between border-b-2 border-foreground group-hover:border-background pb-3 mb-6">
+                  <span className="font-mono text-sm font-bold text-foreground group-hover:text-background tracking-widest">
                     {domain.code}
                   </span>
-                  <div className="text-foreground group-hover:text-background group-active:text-background">
+                  <div className="text-foreground group-hover:text-background">
                     {getIcon(domain.id)}
                   </div>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl text-foreground group-hover:text-background group-active:text-background font-bold mb-3">
+                <h3 className="font-display text-2xl sm:text-3xl text-foreground group-hover:text-background font-bold mb-3">
                   {domain.title}
                 </h3>
 
-                <p className="font-body text-sm text-muted-foreground group-hover:text-background/80 group-active:text-background/80 leading-relaxed mb-6">
+                <p className="font-body text-sm text-muted-foreground group-hover:text-background/80 leading-relaxed mb-6">
                   {domain.description}
                 </p>
 
-                <div className="space-y-1.5 font-mono text-xs text-foreground group-hover:text-background group-active:text-background uppercase">
+                <div className="space-y-1.5 font-mono text-xs text-foreground group-hover:text-background uppercase">
                   {domain.highlights.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-foreground group-hover:bg-background group-active:bg-background shrink-0" />
+                      <span className="w-1.5 h-1.5 bg-foreground group-hover:bg-background shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-8 mt-6 border-t-2 border-foreground group-hover:border-background group-active:border-background flex items-center justify-between">
-                <span className="font-mono text-xs uppercase font-bold text-foreground group-hover:text-background group-active:text-background tracking-wider">
+              <div className="pt-8 mt-6 border-t-2 border-foreground group-hover:border-background flex items-center justify-between">
+                <span className="font-mono text-xs uppercase font-bold text-foreground group-hover:text-background tracking-wider">
                   {getButtonLabel(domain.id)}
                 </span>
-                <span className="w-8 h-8 border border-foreground group-hover:border-background group-active:border-background bg-card group-hover:bg-background group-active:bg-background text-foreground group-hover:text-foreground group-active:text-foreground flex items-center justify-center">
+                <span className="w-8 h-8 border border-foreground group-hover:border-background bg-card group-hover:bg-background text-foreground group-hover:text-foreground flex items-center justify-center">
                   <ArrowRight size={16} strokeWidth={1.5} />
                 </span>
               </div>

@@ -8,9 +8,6 @@ import { CARD_HOVER_CLASSES } from "../ui/cardHover";
 export const AboutSection: React.FC = () => {
   return (
     <section id="about" className="w-full bg-background relative pt-12 pb-20 md:pt-20 md:pb-32">
-      {/* 40px Architectural Grid Texture */}
-      <div className="absolute inset-0 opacity-[0.025] pointer-events-none texture-grid" />
-
       <div className="max-w-6xl mx-auto px-6 md:px-8 lg:px-12 relative z-10">
         {/* Section Index Marker */}
         <div className="flex items-center gap-3 mb-8">

@@ -141,7 +141,7 @@ export const FeaturedProjectsSection: React.FC = () => {
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
-                className={`group ${selectedProject ? CARD_BASE_CLASSES : CARD_HOVER_CLASSES} border-2 border-foreground bg-card flex flex-col justify-between`}
+                className={`group touch-project-card ${selectedProject ? CARD_BASE_CLASSES : CARD_HOVER_CLASSES} border-2 border-foreground bg-card flex flex-col justify-between`}
               >
                 <div>
                   {/* Image Container with Grayscale hover transition */}
@@ -149,7 +149,7 @@ export const FeaturedProjectsSection: React.FC = () => {
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="className= w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-active:grayscale-0 transition-all! duration-350! ease-in-out"
+                      className="touch-color-image className= w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all! duration-350! ease-in-out"
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -171,7 +171,7 @@ export const FeaturedProjectsSection: React.FC = () => {
 
                     <h3
                       onClick={() => setSelectedProject(project)}
-                      className="font-display text-xl sm:text-2xl text-foreground font-bold mb-2 group-hover:underline group-active:underline cursor-pointer leading-snug"
+                      className="font-display text-xl sm:text-2xl text-foreground font-bold mb-2 group-hover:underline cursor-pointer leading-snug"
                     >
                       {project.title}
                     </h3>

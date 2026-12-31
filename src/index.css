@@ -267,8 +267,25 @@ section[id] {
     transition: filter 120ms ease;
   }
 
+  .touch-card:active {
+    transform: translateY(-0.25rem);
+    z-index: 10;
+  }
+
+  .touch-action:active {
+    transform: scale(0.95);
+  }
+
+  .touch-invert:active {
+    filter: invert(1);
+  }
+
   .touch-color-image {
-    filter: contrast(1.25);
+    filter: grayscale(0) contrast(1.25) !important;
+  }
+
+  .touch-project-card:active h3 {
+    text-decoration: underline;
   }
 
   .glitch-text:active::before,

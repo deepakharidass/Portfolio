@@ -52,7 +52,7 @@ export const DomainView: React.FC<DomainViewProps> = ({ domainId, onBackToHome }
             </span>
           </div>
 
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl uppercase text-foreground leading-[0.95] tracking-tight">
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase text-foreground leading-[0.95] tracking-tight">
             {domain.title}
           </h1>
 
@@ -67,7 +67,7 @@ export const DomainView: React.FC<DomainViewProps> = ({ domainId, onBackToHome }
 
         {/* Section 1: Domain Skills Matrix */}
         <div className="mb-20">
-          <div className="flex items-center justify-between border-b-2 border-foreground pb-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b-2 border-foreground pb-4 mb-8">
             <h2 className="font-display text-3xl uppercase font-bold text-foreground">
               Core Technical Competencies ({domain.skills.length})
             </h2>
@@ -102,7 +102,7 @@ export const DomainView: React.FC<DomainViewProps> = ({ domainId, onBackToHome }
 
         {/* Section 2: Domain Project Showcases */}
         <div className="my-16">
-          <div className="flex items-center justify-between border-b-2 border-foreground pb-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b-2 border-foreground pb-4 mb-8">
             <h2 className="font-display text-3xl uppercase font-bold text-foreground">
               Production Works &amp; Case Studies
             </h2>
@@ -124,7 +124,7 @@ export const DomainView: React.FC<DomainViewProps> = ({ domainId, onBackToHome }
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-300"
+                        className="touch-color-image w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-300"
                         referrerPolicy="no-referrer"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src =
