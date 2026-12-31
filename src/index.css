@@ -259,7 +259,42 @@ section[id] {
   }
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+@media (hover: none), (pointer: coarse) {
+  button:active:not(:disabled),
+  a:active,
+  [role="button"]:active {
+    filter: invert(1);
+    transition: filter 120ms ease;
+  }
+
+  .touch-color-image {
+    filter: contrast(1.25);
+  }
+
+  .glitch-text:active::before,
+  .glitch-text:active::after,
+  .glitch-text:active .glitch-text__blue {
+    opacity: 0.85;
+  }
+
+  .glitch-text:active::before {
+    animation: glitch-red 0.36s steps(2, end) infinite;
+  }
+
+  .glitch-text:active::after {
+    animation: glitch-green 0.32s steps(2, end) infinite;
+  }
+
+  .glitch-text:active .glitch-text__blue {
+    animation: glitch-blue 0.4s steps(2, end) infinite;
+  }
+
+  .glitch-text:active .glitch-text__source {
+    -webkit-text-stroke: 0.5px currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .glitch-text::before,
   .glitch-text::after,
   .glitch-text__blue {

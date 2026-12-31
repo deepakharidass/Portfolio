@@ -87,7 +87,7 @@ export const HeroSection: React.FC = () => {
           {/* Right Column: Specimen Frame & Spec Sheet */}
           <div className="lg:col-span-4 flex flex-col gap-3">
             <div className="relative border-2 border-foreground bg-card p-2">
-              <div className="w-full aspect-square overflow-hidden bg-foreground relative grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
+              <div className="touch-color-image w-full aspect-square overflow-hidden bg-foreground relative grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
                 <img
                   src={profileData.profileImage}
                   alt="High-contrast studio portrait of Deepak H, Computer Science Engineer"
