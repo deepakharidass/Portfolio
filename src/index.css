@@ -260,11 +260,38 @@ section[id] {
 }
 
 @media (hover: none), (pointer: coarse) {
+  button,
+  a.block,
+  a.flex,
+  a.inline-block,
+  a.inline-flex,
+  a.touch-action,
+  nav a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+
+  a.touch-action,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+  }
+
   button:active:not(:disabled),
   a:active,
   [role="button"]:active {
     filter: invert(1);
-    transition: filter 120ms ease;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
 
   .touch-card:active {
@@ -286,6 +313,10 @@ section[id] {
 
   .touch-project-card:active h3 {
     text-decoration: underline;
+  }
+
+  .touch-quote:active .touch-quote-mark {
+    opacity: 0.25;
   }
 
   .glitch-text:active::before,
